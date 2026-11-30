@@ -97,8 +97,21 @@ TENDER TEXT ({total_pages} pages):
 """
 
             response = client.models.generate_content(
-                model="gemini-3.8-flash",
-                contents=prompt,
+                models_to_try = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+            response = None
+            for model_name in models_to_try:
+                try:
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                    )
+                    break
+                except Exception as model_err:
+                    if "503" in str(model_err) or "UNAVAILABLE" in str(model_err):
+                        continue
+                    raise model_err
+            if response is None:
+                raise RuntimeError("All free-tier models are currently busy. Please wait 30 seconds and try again.")
             )
 
             report = response.text
