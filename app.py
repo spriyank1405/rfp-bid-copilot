@@ -96,8 +96,8 @@ TENDER TEXT ({total_pages} pages):
 {tender_text}
 """
 
-            response = client.models.generate_content(
-                models_to_try = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+            
+            models_to_try = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
             response = None
             for model_name in models_to_try:
                 try:
@@ -112,7 +112,7 @@ TENDER TEXT ({total_pages} pages):
                     raise model_err
             if response is None:
                 raise RuntimeError("All free-tier models are currently busy. Please wait 30 seconds and try again.")
-            )
+            
 
             report = response.text
             st.success(f"Analysis complete ({total_pages} pages scanned).")
